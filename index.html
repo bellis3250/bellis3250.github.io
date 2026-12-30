@@ -199,7 +199,32 @@
 
   .demoMenu[hidden]{display:none}
 </style>
-</head>
+<style>
+#launch{font-weight:800;letter-spacing:-.03em;font-size:clamp(16px,1.5vw,21px)}#launch span{color:#ffa8b5}
+#tourCard{max-width:min(94vw,920px);background:radial-gradient(ellipse at 22% 30%,#44306b,transparent 56%),#120f25;padding:28px;border:1px solid #79669d;border-radius:22px}
+#tourCard .tourGrid{display:grid;align-items:center;grid-template-columns:1.17fr 1fr;gap:24px;clear:both}
+#tourCard h3{margin-top:14px}#tourCard canvas{width:100%;cursor:grab;touch-action:pan-y}
+#tourCard .tourBar{display:flex;gap:6px;margin:24px 0 15px}#tourCard .tourBar i{height:4px;border-radius:5px;flex:1;background:#514365}
+#tourCard .tourBar i.on{background:linear-gradient(90deg,#b791ff,#ffad91)}
+#tourCard .go,#tourCard .outline{padding:10px 15px}
+#tourCard .close{position:absolute;right:18px;top:18px}#tourCard h3{padding-right:38px}
+#tourCard .artbox{text-align:center;font-size:12px;color:#dad0ff}
+#tourCard .tourCopy{padding-bottom:10px}
+@media(max-width:760px){#tourCard{padding:20px}#tourCard .tourGrid{grid-template-columns:1fr;gap:16px}#tourCard h3{font-size:23px}#tourCard canvas{max-width:290px;margin:auto;display:block}.tourCopy p{font-size:14px}#tourCard .tourBar{margin:14px 0}.tourCopy .actions{margin-top:16px}.flow b{flex-direction:row;padding:7px 12px}.flow b i{height:24px;width:24px}.flow b+b:before{left:24px}#labs button{gap:8px;padding:10px 6px;font-size:13px}#launch{font-size:15px}#tourCard .close{right:10px;top:10px}}
+</style><style>
+.demoArt canvas{width:100%;display:block;aspect-ratio:1.38}
+#tourCard{color:white;margin:auto;max-height:90dvh;width:94vw;font:500 16px/1.55 Inter,Arial,sans-serif}
+#tourCard::backdrop{background:#060318d9;backdrop-filter:blur(10px)}
+#tourCard small{font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;color:#d5acff;letter-spacing:1px}
+#tourCard h3{font-size:clamp(22px,3.6vw,31px);line-height:1.14;letter-spacing:-.035em;margin-bottom:16px}
+#tourCard p{color:#dcd5ef}
+#tourCard button{cursor:pointer;font:600 14px Inter,Arial;background:#201a34;border:1px solid #6c588c;border-radius:10px;color:white}
+#tourCard .close{width:38px;height:38px;border-radius:50%;font-size:22px}
+#tourCard .go{color:#171023;background:linear-gradient(100deg,#c1aeff,#ffc0a5)}
+#tourCard .actions{display:flex;gap:12px;margin:20px 0 6px}
+body:has(#tourCard[open]){overflow:hidden}
+@media(max-width:760px){#tourCard h3{font-size:22px}}
+</style></head>
 <body>
 <canvas id="stars"></canvas>
 <div class="nebula"></div>
@@ -234,7 +259,7 @@
   <div class="cta">
     <a class="btn btn-primary" href="#contact">Let's connect</a>
     <a class="btn btn-ghost" href="#projects">Explore my 3D demos ↓</a>
-    <a class="btn btn-ghost" href="Brendan_Ellis_Resume.pdf">Download resume ↓</a>
+    <a class="btn btn-ghost" href="mailto:bellis3250@gmail.com?subject=Resume%20request">Request résumé ↗</a>
   </div>
 </div></header>
 
@@ -278,46 +303,132 @@
       <div class="demoArt" aria-hidden="true"></div>
     </article>
     <article id="scene1" class="demoPane" style="--accent:#53d7ff">
-      <div class="demoCopy"><small>02 / 03 &nbsp; · &nbsp; RETAIL IN 3D</small><h3>Stuck to Scaled</h3><p>A shopper wants the last pair of size 9s. Follow a shoe box from receiving to checkout and switch off a reader to see when the store loses track of it.</p><a href="portfolio/stuck-to-scaled/?v=691c4ec" class="btn" target="_blank" rel="noopener">Explore the store ↗</a></div>
+      <div class="demoCopy"><small>02 / 03 &nbsp; · &nbsp; RETAIL IN 3D</small><h3>Stuck to Scaled</h3><p>A shopper wants the last pair of size 9s. Follow a shoe box from receiving to checkout and see what happens when a reader misses a scan.</p><a href="portfolio/stuck-to-scaled/" class="btn" target="_blank" rel="noopener">Explore the store ↗</a></div>
       <div class="demoArt" aria-hidden="true"></div>
     </article>
     <article id="scene2" class="demoPane" style="--accent:#c3a4ff">
-      <div class="demoCopy"><small>03 / 03 &nbsp; · &nbsp; WAREHOUSE IN 3D</small><h3>The Connected Warehouse</h3><p>Follow an order through five stages, from receiving to shipping. Switch between RFID, wireless coverage and device views to see what keeps each handoff moving.</p><a href="portfolio/connected-warehouse/" class="btn" target="_blank" rel="noopener">Explore the warehouse ↗</a></div>
+      <div class="demoCopy"><small>03 / 03 &nbsp; · &nbsp; WAREHOUSE IN 3D</small><h3>The Connected Warehouse</h3><p>Trace a pallet from receiving to shipping and see where scanning and wireless coverage matter.</p><a href="portfolio/connected-warehouse/" class="btn" target="_blank" rel="noopener">Explore the warehouse ↗</a></div>
       <div class="demoArt" aria-hidden="true"></div>
     </article>
   </div>
-  <script>
-  (function(){
-function scene(i){
+  <dialog id="tourCard" aria-labelledby="tourName"><button class="close" aria-label="Close walkthrough" autofocus>×</button><small id="sector"></small><h3 id="tourName"></h3><div class="tourGrid"><div class="artbox"><canvas width="850" height="616" tabindex="0" id="tourArt" aria-label="Drag or use the arrow keys to rotate the illustration"></canvas><span>Drag to rotate · Illustrative scene</span></div><div class="tourCopy"><small id="stop"></small><div class="tourBar" aria-hidden="true"><i></i><i></i><i></i></div><div aria-live="polite"><h3 id="point"></h3><p id="reason"></p></div><div class="actions"><button class="outline" id="backStep">Back</button><button class="go" id="forwardStep">Next step →</button></div></div></div></dialog><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"></script><script>
+(function(){
+const $=id=>document.getElementById(id);
+const demos=[['Supply Room to Bedside','','Track a hospital’s infusion pumps, then cross the hall to see bedside medication verification.','#67f5ce'],['Stuck to Scaled','','Follow the last pair of size 9s from receiving to checkout. See how a missed read changes the answer to a shopper’s question.','#71c8ff'],['The Connected Warehouse','','Trace a pallet from receiving to shipping and see where scanning and wireless coverage matter.','#b6a6ff']];
+function scene(i,export3d=false){
 let svg='', pt=(x,y,z)=>[268+(x-y)*22,70+(x+y)*11-z*21].join(','), poly=(points,fill)=>svg+='<polygon points="'+points.map(p=>pt(...p)).join(' ')+'" fill="'+fill+'" stroke="#a7eaff" stroke-opacity=".32" stroke-width=".7"/>'
 function box(x,y,w,d,z,h,c='#567cc0'){
+if(export3d){blocks.push([x,y,w,d,z,h,c==='var(--ink)'?accent:c]);return}
 let a=x+w,b=y+d,t=z+h
 poly([[x,b,z],[a,b,z],[a,b,t],[x,b,t]],c)
 poly([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],c)
 poly([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],'#060f3970')
 poly([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],c)
 poly([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],'#ffffff35')}
-box(0,0,11,11,-.45,.45,'#142d54')
-for(let x=0;x<11;x++)for(let y=0;y<11;y++)poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],'#153056')
+box(0,0,11,11,-.45,.45,'#0e2948')
+if(!export3d)for(let x=0;x<11;x++)for(let y=0;y<11;y++)poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],'#153056')
 box(0,0,11,.18,0,2.6,'#24507b');box(0,0,.18,11,0,2.6,'#21436a')
 function rack(x,y,n){for(let z=0;z<n;z++){box(x,y,3,1,z*.86,.1,'#7595bb');for(let k=0;k<3;k++)box(x+.12+k,y+.1,.78,.8,z*.86+.1,.64,k===1?'var(--ink)':'#6588c2')} for(let a of [x,x+2.92])box(a,y+.95,.08,.08,0,n*.86,'#bbeaff')}
 function desk(x,y){box(x,y,2.7,1,0,1,'#508bd9');box(x,y,2.7,1,1,.16,'#c7efff');box(x+.3,y+.3,.9,.15,1.16,.72,'#132c52');box(x+.4,y+.46,.7,.04,1.3,.46,'var(--ink)')}
-if(i===0){rack(.6,.6,3);rack(4,.6,3);desk(7.7,.7);box(1,4,6,.15,0,1.6);for(let x of [1,5]){box(x,5,2,3.6,0,.55,'#55759e');box(x,5,2,3.6,.55,.44,'#edfaff');box(x,5.12,2,.75,1,.22,'#fff');box(x,6.3,2,2.25,1,.12,'var(--ink)');box(x+2.4,5,.1,.1,0,2.9,'#c0e6ff');box(x+2.2,5,.5,.3,1.8,.7,'#81bfff')}box(2,.2,.52,.12,2.4,1.6,'var(--ink)');box(1.45,.23,1.6,.13,2.94,.52,'var(--ink)')}
+if(i===0){rack(.6,.6,3);rack(4,.6,3);desk(7.7,.7);box(1,4,6,.15,0,1.6);box(1,4,6,.15,1.6,.06,'var(--ink)');for(let x of [1,5]){box(x,5,2,3.6,0,.55,'#55759e');box(x,5,2,3.6,.55,.44,'#edfaff');box(x,5.12,2,.75,1,.22,'#fff');box(x,6.3,2,2.25,1,.12,'var(--ink)');box(x+2.4,5,.1,.1,0,2.9,'#c0e6ff');box(x+2.2,5,.5,.3,1.8,.7,'#81bfff');box(x+2.23,5.31,.41,.04,2,.33,'#152e45');box(x+2.32,5.36,.25,.03,2.1,.05,'var(--ink)');box(x,8.48,2,.16,.45,.84,'#9bb5d4');for(let dx of [.05,1.83]){box(x+dx,6,.12,1.62,.82,.36,'#cedcef');for(let dy of [5.32,8.12])box(x+dx,dy,.16,.28,-.02,.26,'#182c47')}}box(2,.2,.52,.12,1.75,1.6,'var(--ink)');box(1.45,.23,1.6,.13,2.29,.52,'var(--ink)')}
 if(i===1){rack(.6,.5,4);rack(4,.5,4);for(let y of [4,7]){box(1,y,4,1.5,0,.72,'#6482af');for(let x of [1.3,2.6,3.9]){box(x,y+.3,.85,.85,.72,.45,'#fff');box(x,y+.3,.85,.85,1.17,.12,'var(--ink)')}}desk(7.7,7.8);box(7,4,1,1,4,.22,'var(--ink)')}
 if(i===2){for(let y of [.6,3.6,6.6])for(let x of [.6,4])rack(x,y,4);box(8,1,1.5,8,0,.65,'#476897');for(let y=1;y<9;y+=.5)box(8,y,1.5,.18,.65,.1,'#b3d3ed');for(let y of [2,5,7])box(8.25,y,1,1,.75,1,'var(--ink)')}
 let [x,y]=pt(...[[7.4,5,2.5],[7.5,4.5,4.3],[8.75,7.5,1.8]][i]).split(',')
 return '<svg aria-hidden="true" viewBox="0 0 536 350">'+svg+'<g fill="none" stroke="var(--ink)" transform="translate('+x+' '+y+')"><circle r="6" fill="white"/><circle r="16"/><circle r="26" opacity=".5"/></g></svg>'}
+
+function buildOrbitalScenes(T){
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+renderer.setSize(1120,812,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const world=new T.Scene(),camera=new T.OrthographicCamera(-8.4,8.4,6.1,-6.1,.1,90),sun=new T.DirectionalLight(0xffecda,2.15);
+sun.position.set(6,13,7);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.025;
+world.add(sun,new T.HemisphereLight(0xe7eaff,0xb997ff,1.85));
+const rim=new T.DirectionalLight(0xbbaaff,2.3);rim.position.set(-7,6,-7);world.add(rim);
+let group;const parts=[],white='#edf1ff',metal='#969dcc',dark='#20203d',black='#10122a',lav='#8670df',pink='#ff6e9d',blue='#75aafa',orange='#ffa044',mint='#67e8e2',violet='#ab8ef4';
+function add(geo,c,x,y,z){let m=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.63}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
+function box(x,y,z,w,h,d,c){return add(new T.BoxGeometry(w,h,d),c,x,y,z)}
+function cyl(x,y,z,r,h,c){return add(new T.CylinderGeometry(r,r,h,36),c,x,y,z)}
+function ball(x,y,z,w,h,d,c){let m=add(new T.SphereGeometry(1,32,16),c,x,y,z);m.scale.set(w,h,d);return m}
+function line(points,c,r=.045){for(let i=1;i<points.length;i++){let p=new T.Vector3(...points[i-1]),q=new T.Vector3(...points[i]),v=q.clone().sub(p);let m=cyl(...p.add(q).multiplyScalar(.5).toArray(),r,v.length(),c);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}}
+function base(color,round=false){group=new T.Group();world.add(group);parts.push(group);
+for(let [y,h,c] of [[-.52,.48,dark],[-.28,.1,color],[-.115,.23,'#47456e']]){if(round)cyl(0,y,0,5.9,h,c);else box(0,y,0,10.4,h,8.5,c)}
+if(!round)for(let i=-4;i<=4;i++){box(i,.006,0,.012,.01,8.5,'#72769b');box(0,.006,i,10.4,.01,.012,'#72769b')}}
+function wheel(x,y,z,r){cyl(x,y,z,r,r*.66,black).rotation.x=Math.PI/2;cyl(x,y,z,r*.52,r*.72,metal).rotation.x=Math.PI/2}
+// Hospital: one bed, one headwall, a pulse trace and an IV cart.
+base(mint);
+box(-.6,2.35,-3.86,9,4.7,.38,'#6973bc');box(-.6,4.7,-3.86,9.1,.12,.52,mint);
+box(-3.25,3.05,-3.58,2.4,2.35,.2,'#f7fdff');box(-3.25,3.05,-3.4,1.65,.54,.18,'#eb4172');box(-3.25,3.05,-3.4,.54,1.65,.18,'#eb4172');
+box(.85,3.1,-3.5,4,2.36,.4,dark);box(.85,3.1,-3.27,3.73,2.06,.08,black);
+line([[-.84,3],[-.15,3],[.12,3.46],[.43,2.4],[.82,3.9],[1.12,2.95],[1.6,3],[1.9,3.4],[2.2,3],[2.56,3]].map(p=>[...p,-3.16]),mint,.055);
+for(let x of [-1.86,.86])for(let z of [-1.35,2.34]){wheel(x,.36,z,.35);box(x,.78,z,.22,.64,.22,metal)}
+box(-.5,1,.5,3.9,.38,5.8,metal);box(-.5,1.47,.5,3.74,.64,5.61,white);
+box(-.5,1.85,1.47,3.79,.27,3.56,mint);box(-.5,2,.06,3.76,.13,.45,'#c8ffff');
+ball(-.5,1.91,-1.42,1.44,.36,.73,white);
+for(let z of [-2.4,3.42]){box(-.5,1.56,z,3.96,1.58,.22,white);box(-.5,1.7,z+.13,3.15,.63,.06,'#648cbe')}
+for(let x of [-2.52,1.52]){for(let z of [-.35,1.3])cyl(x,1.65,z,.074,1.48,metal);box(x,2.35,.48,.17,.21,1.96,white)}
+cyl(2.78,.15,-1,.67,.28,dark);cyl(2.78,2.37,-1,.075,4.68,white);box(2.78,4.65,-1,1.48,.095,.095,white);
+box(3.31,3.98,-1,.64,1.06,.27,white);box(3.31,3.81,-.84,.55,.52,.08,mint);
+box(2.8,2.52,-.86,.94,1.13,.55,white);box(2.8,2.68,-.57,.7,.45,.06,black);for(let j=0;j<3;j++)box(2.58+j*.22,2.22,-.55,.12,.12,.04,blue);
+box(-4,.96,-.91,1.48,1.86,1.62,blue);for(let y of [.55,1.34])box(-4,y,-.065,.85,.1,.08,white);
+// Retail: a sculpted sneaker with a heel tab, laces and a layered outsole.
+base(pink,true);
+for(let [r,y,h,c] of [[3.58,.24,.48,dark],[3.53,.5,.1,pink],[3.42,.64,.2,'#655699']])cyl(-.26,y,.6,r,h,c);
+function shoe(x,y,z,scale,accent){
+let shoe=new T.Group(),parent=group;parent.add(shoe);group=shoe;shoe.position.set(x,y,z);shoe.scale.setScalar(scale);
+let shape=new T.Shape();shape.moveTo(-2.68,.48);shape.lineTo(-2.7,2.18);shape.quadraticCurveTo(-2.58,2.63,-2.12,2.45);shape.quadraticCurveTo(-1.45,1.64,-.92,2.24);shape.lineTo(-.7,2.55);shape.lineTo(1.03,1.36);shape.quadraticCurveTo(2.8,1.17,2.88,.51);shape.lineTo(-2.68,.48);
+let geo=new T.ExtrudeGeometry(shape,{depth:1.43,bevelThickness:.14,bevelSize:.16,bevelSegments:5});add(geo,accent,0,0,-.715);
+box(0,.33,0,5.59,.44,1.82,white);ball(2.59,.36,0,.52,.28,.91,white);box(-.14,.105,0,5.51,.15,1.77,dark);
+for(let a of [-1,1]){line([[-2.48,1.75,a*.87],[-1.2,.83,a*.87],[.68,1.25,a*.87]],white,.125);box(-2.53,1.16,a*.88,.45,1.12,.06,lav)}
+for(let i=0;i<5;i++){let a=-.58+i*.34;line([[a,2.41-i*.23,.77],[a,2.67-i*.23,.49],[a,2.67-i*.23,-.49],[a,2.41-i*.23,-.77]],white,.078)}
+box(-2.65,2.38,0,.19,.78,.53,lav);ball(-1.65,2.17,0,.56,.09,.53,dark);group=parent;return shoe}
+let featured=shoe(-.4,.83,1,1.04,pink);featured.rotation.y=-.27;
+for(let i=0;i<3;i++){let x=-3.3+i*2.15,z=-3.23;box(x,.48,z,1.86,.93,1.55,lav);box(x,.98,z,1.95,.14,1.6,white);shoe(x,1.1,z,.29,[orange,blue,mint][i])}
+box(3.9,1,-1.65,2.08,2,1.5,'#7e4891');box(3.9,2.08,-1.65,2.27,.21,1.68,white);box(3.9,2.52,-1.65,.17,.86,.21,dark);box(3.9,3,-1.65,1.6,.96,.16,black);box(3.9,3,-1.55,1.37,.72,.06,pink);
+// Logistics: high bay pallet racks, shrink-wrapped cartons and a counterbalance truck.
+base(orange);
+function carton(x,y,z,w,h,d){box(x,y,z,w,h,d,'#c88b54');box(x,y+.01,z,w*.21,h+.025,d+.035,'#ffcc83');box(x+w*.24,y,z+d/2+.022,w*.22,h*.32,.04,white)}
+for(let x of [-4.68,-1.6,1.48,4.56])for(let z of [-3.7,-2.05])box(x,2.94,z,.16,5.88,.16,blue);
+for(let y of [.24,2.11,3.98]){
+box(0,y,-2.88,9.56,.23,1.83,orange);
+for(let x of [-3.08,0,3.08]){if(y>3&&x===3.08)continue;box(x,y+.23,-2.87,2.7,.18,1.64,'#97604a');for(let j of [-.67,.67])carton(x+j,y+.95,-2.85,1.24,1.26,1.43)}}
+for(let z of [.57,2.85]){for(let x of [-.95,1.37])wheel(x,.69,z,.69);for(let x of [-.69,1.26])box(x,2.41,z,.16,2.84,.16,dark)}
+box(.3,1.04,1.72,3.72,1.22,2.21,orange);box(1.64,1.89,1.72,1,1.1,2.16,orange);box(.22,3.95,1.72,2.48,.23,2.7,orange);box(.53,2.1,1.72,.28,1.3,1.19,dark);box(.01,1.75,1.72,1.27,.23,1.19,dark);
+for(let z of [1,2.44]){box(-1.61,2.34,z,.21,4.57,.21,dark);box(-2.95,.76,z,2.85,.15,.18,metal)}
+box(-1.61,4.55,1.72,.21,.21,1.8,dark);box(-3.05,.95,1.72,2.55,.23,2.21,'#cc9966');carton(-3.05,1.99,1.72,2.2,1.85,2.04);cyl(1,4.25,1.72,.19,.42,pink);
+function draw(i,a,dest){
+parts.forEach((part,n)=>part.visible=i===n);
+camera.position.set(19*Math.sin(a),12,19*Math.cos(a));camera.lookAt(0,i===2?2.18:1.64,0);camera.zoom=[1.01,1.12,.945][i];camera.updateProjectionMatrix();renderer.render(world,camera);
+dest.clearRect(0,0,dest.canvas.width,dest.canvas.height);dest.drawImage(renderer.domElement,0,0,dest.canvas.width,dest.canvas.height)}
+return draw}
+let draw3D;try{draw3D=buildOrbitalScenes(window.THREE)}catch(err){console.warn("Using lightweight graphics",err)}
+
+const walkthroughs=[
+[['Find an available pump','A nurse needs an infusion pump. A reader detects its tag as it moves between zones, giving the team a last known location to check.'],['Confirm the patient','At the bedside, a wristband scan connects the nurse to the patient record. The demo shifts from locating equipment to verifying identity.'],['Check the medication','A medication scan adds a second check against the record. I designed this handoff to show why equipment tracking and clinical scanning solve different problems.']],
+[['Crawl · Count the stock','A shopper asks for the last pair of size 9s. A handheld count recorded one pair in the stockroom. Someone still has to find it.'],['Walk · Share the count','The count now reaches the inventory system. The team can see that one pair was counted, but a move to the sales floor can leave the recorded location out of date.'],['Run · Detect movement','An overhead reader detects the tagged box on the sales floor. The associate can start there. A missed read would make that location uncertain again.']],
+[['Receive the pallet','The team scans the incoming pallet and matches it to the expected shipment. That first scan gives the inventory record a starting point.'],['Confirm putaway','A second scan links the pallet to a rack location. I used the physical handoff to explain why the mobile device and wireless connection matter together.'],['Verify the shipment','At the dock, the team checks the outgoing order against its shipping label. The final scan connects the earlier inventory decisions to the customer’s order.']]];
+const tour=$('tourCard'),art=$('tourArt'),pen=art.getContext('2d');let which=0,step=0,turn=0,grab=null;
+function renderTour(){if(draw3D)draw3D(which,turn,pen);else{let node={cloneNode:()=>{const a=document.createElement('div');a.innerHTML=scene(which);return a.firstChild}};art.style.display='none';tour.querySelector('.artbox svg')?.remove();if(node){tour.querySelector('.artbox').prepend(node.cloneNode(true));tour.querySelector('.artbox').style.setProperty('--ink',demos[which][3]);tour.querySelector('.artbox span').textContent='Illustrative scene'}}}
+function updateTour(){let [title,reason]=walkthroughs[which][step];$('stop').textContent='Step 0'+(step+1)+' / 03';$('point').textContent=title;$('reason').textContent=reason;$('forwardStep').textContent=step===2?'Finish ✓':'Next step →';$('backStep').textContent=step===0?'Close':'← Back';tour.querySelectorAll('i').forEach((el,j)=>el.classList.toggle('on',j<=step));turn=[.51,-.54,.81][step];renderTour()}
+function explore(i){which=i;step=0;$('sector').textContent=['Healthcare','Retail','Warehouse'][i]+' / Project walkthrough';$('tourName').textContent=demos[i][0];tour.showModal();updateTour()}
+$('forwardStep').onclick=()=>{if(step===2)return tour.close();step++;updateTour()};$('backStep').onclick=()=>{if(!step)return tour.close();step--;updateTour()};tour.querySelector('button').onclick=()=>tour.close();
+art.onpointerdown=e=>{art.setPointerCapture(e.pointerId);grab=e.clientX};art.onpointermove=e=>{if(grab!==null){turn+=(e.clientX-grab)*.01;grab=e.clientX;renderTour()}};art.onlostpointercapture=art.onpointerup=art.onpointercancel=()=>grab=null;
+art.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn+=e.key==='ArrowLeft'?-.2:.2;renderTour()}};
+
 const deck=document.querySelector('.demoDeck'),buttons=deck.querySelectorAll('button'),panes=deck.querySelectorAll('article');
 function show(i){
   deck.style.setProperty('--accent',panes[i].style.getPropertyValue('--accent'));
   buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
   panes.forEach((p,n)=>p.hidden=n!==i);
   const art=panes[i].querySelector('.demoArt');
-  if(!art.firstChild)art.innerHTML=scene(i)
+  if(!art.firstChild){if(draw3D){const c=document.createElement('canvas');c.width=900;c.height=652;art.append(c);draw3D(i,[.52,.43,.56][i],c.getContext('2d'))}else art.innerHTML=scene(i)}
 }
 buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
 deck.querySelector('.demoMenu').hidden=false;
-show(0)
+show(0);
+const routes=['supply-to-bedside','stuck-to-scaled','connected-warehouse'];
+panes.forEach((pane,i)=>{const link=pane.querySelector('a');link.removeAttribute('target');link.setAttribute('aria-haspopup','dialog');link.onclick=e=>{e.preventDefault();explore(i)}});
+const requested=routes.indexOf(location.hash.slice(1));
+if(requested>=0){show(requested);document.getElementById('projects').scrollIntoView();explore(requested);history.replaceState(null,'','#projects')}
+for(const ev of ['contextmenu','dragstart'])document.addEventListener(ev,e=>{if(e.target.closest('.demoDeck canvas,#tourCard canvas'))e.preventDefault()});
 })();
   </script>
   <div class="cards">
@@ -381,7 +492,7 @@ show(0)
     <div class="contact">
       <a class="primary" href="mailto:bellis3250@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/brendan-ellis-marketing-professional/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="Brendan_Ellis_Resume.pdf">Resume (PDF)</a>
+      <a href="mailto:bellis3250@gmail.com?subject=Resume%20request">Request résumé ↗</a>
     </div>
   </div>
 </div></section>
