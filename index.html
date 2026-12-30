@@ -175,6 +175,29 @@
     .meteor{display:none}
     .reveal{opacity:1;transform:none;transition:none}
   }
+ 
+  .demoDeck{--accent:#4ef4d4;margin:22px 0 40px;border:1px solid #455286;border-radius:22px;overflow:hidden;background:#0b1028;box-shadow:0 22px 60px #04051d70}
+  .demoMenu{display:flex;background:#111635;border-bottom:1px solid #354267}
+  .demoMenu button{flex:1;cursor:pointer;color:#b8c5e6;background:none;font-family:inherit;font-size:15px;font-weight:600;padding:18px 4px;border:none;border-bottom:3px solid transparent}
+  .demoMenu button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#ffffff08}
+  .demoMenu button:hover{background:#ffffff0d}
+  .demoMenu button:focus-visible{outline:2px solid white;outline-offset:-5px}
+  .demoPane{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;background:radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 56%)}
+  .demoPane[hidden]{display:none}
+  .demoCopy{padding:40px 0 42px 42px}
+  .demoCopy small{font:12px 'JetBrains Mono',monospace;letter-spacing:1.6px;color:var(--accent)}
+  .demoCopy h3{font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-1.4px;margin:16px 0;color:#fff}
+  .demoCopy p{font-size:16px;line-height:1.6;color:#c4cee7;margin:0 0 24px}
+  .demoCopy a{background:var(--accent);color:#06162c;border-radius:10px}
+  .demoCopy a:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .demoArt{--ink:var(--accent);background-image:radial-gradient(#9cdfff25 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(to right,transparent,#000 9%)}
+  .demoArt svg{display:block;width:100%;filter:drop-shadow(0 15px 18px #0006)}
+  @media(prefers-reduced-motion:no-preference){.demoArt svg{animation:demoRise .45s ease-out}.demoArt circle:last-child{animation:demoPing 2s ease-out infinite}}
+  @keyframes demoRise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes demoPing{from{r:9px;opacity:1}to{r:34px;opacity:0}}
+  @media(max-width:760px){.demoPane{grid-template-columns:1fr}.demoArt{grid-row:1;width:min(100%,390px);margin:auto}.demoCopy{padding:0 24px 28px}.demoMenu button{font-size:13px;padding:15px 2px}}
+
+  .demoMenu[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -210,6 +233,7 @@
   <p class="lede">8+ years in B2B tech marketing. I drive $5M+ in campaign revenue and 37x MDF ROI, run a 100+ activity multi-partner MDF program, and lead 20+ national tradeshows a year, with deep Zebra and Honeywell OEM expertise.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#contact">Let's connect</a>
+    <a class="btn btn-ghost" href="#projects">Explore my 3D demos ↓</a>
     <a class="btn btn-ghost" href="Brendan_Ellis_Resume.pdf">Download resume ↓</a>
   </div>
 </div></header>
@@ -247,10 +271,56 @@
 <section id="projects"><div class="wrap reveal">
   <div class="kicker">// portfolio</div>
   <h2>Interactive work and flagship programs</h2>
-  <p class="sub">Public-facing previews with internal materials removed</p>
+  <div class="demoDeck" role="group" aria-label="Interactive 3D portfolio">
+    <div class="demoMenu" hidden><button type="button" aria-pressed="true" aria-controls="scene0">Healthcare</button><button type="button" aria-pressed="false" aria-controls="scene1">Retail</button><button type="button" aria-pressed="false" aria-controls="scene2">Warehouse</button></div>
+    <article id="scene0" class="demoPane" style="--accent:#4ef4d4">
+      <div class="demoCopy"><small>01 / 03 &nbsp; · &nbsp; HEALTHCARE IN 3D</small><h3>Supply Room to Bedside</h3><p>Where is the nearest available infusion pump? Explore how hospital teams track equipment with RFID, then cross the hall to see how clinicians verify patients and medications.</p><a href="portfolio/supply-to-bedside/" class="btn" target="_blank" rel="noopener">Explore the hospital ↗</a></div>
+      <div class="demoArt" aria-hidden="true"></div>
+    </article>
+    <article id="scene1" class="demoPane" style="--accent:#53d7ff">
+      <div class="demoCopy"><small>02 / 03 &nbsp; · &nbsp; RETAIL IN 3D</small><h3>Stuck to Scaled</h3><p>A shopper wants the last pair of size 9s. Follow a shoe box from receiving to checkout and switch off a reader to see when the store loses track of it.</p><a href="portfolio/stuck-to-scaled/?v=691c4ec" class="btn" target="_blank" rel="noopener">Explore the store ↗</a></div>
+      <div class="demoArt" aria-hidden="true"></div>
+    </article>
+    <article id="scene2" class="demoPane" style="--accent:#c3a4ff">
+      <div class="demoCopy"><small>03 / 03 &nbsp; · &nbsp; WAREHOUSE IN 3D</small><h3>The Connected Warehouse</h3><p>Follow an order through five stages, from receiving to shipping. Switch between RFID, wireless coverage and device views to see what keeps each handoff moving.</p><a href="portfolio/connected-warehouse/" class="btn" target="_blank" rel="noopener">Explore the warehouse ↗</a></div>
+      <div class="demoArt" aria-hidden="true"></div>
+    </article>
+  </div>
+  <script>
+  (function(){
+function scene(i){
+let svg='', pt=(x,y,z)=>[268+(x-y)*22,70+(x+y)*11-z*21].join(','), poly=(points,fill)=>svg+='<polygon points="'+points.map(p=>pt(...p)).join(' ')+'" fill="'+fill+'" stroke="#a7eaff" stroke-opacity=".32" stroke-width=".7"/>'
+function box(x,y,w,d,z,h,c='#567cc0'){
+let a=x+w,b=y+d,t=z+h
+poly([[x,b,z],[a,b,z],[a,b,t],[x,b,t]],c)
+poly([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],c)
+poly([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],'#060f3970')
+poly([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],c)
+poly([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],'#ffffff35')}
+box(0,0,11,11,-.45,.45,'#142d54')
+for(let x=0;x<11;x++)for(let y=0;y<11;y++)poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],'#153056')
+box(0,0,11,.18,0,2.6,'#24507b');box(0,0,.18,11,0,2.6,'#21436a')
+function rack(x,y,n){for(let z=0;z<n;z++){box(x,y,3,1,z*.86,.1,'#7595bb');for(let k=0;k<3;k++)box(x+.12+k,y+.1,.78,.8,z*.86+.1,.64,k===1?'var(--ink)':'#6588c2')} for(let a of [x,x+2.92])box(a,y+.95,.08,.08,0,n*.86,'#bbeaff')}
+function desk(x,y){box(x,y,2.7,1,0,1,'#508bd9');box(x,y,2.7,1,1,.16,'#c7efff');box(x+.3,y+.3,.9,.15,1.16,.72,'#132c52');box(x+.4,y+.46,.7,.04,1.3,.46,'var(--ink)')}
+if(i===0){rack(.6,.6,3);rack(4,.6,3);desk(7.7,.7);box(1,4,6,.15,0,1.6);for(let x of [1,5]){box(x,5,2,3.6,0,.55,'#55759e');box(x,5,2,3.6,.55,.44,'#edfaff');box(x,5.12,2,.75,1,.22,'#fff');box(x,6.3,2,2.25,1,.12,'var(--ink)');box(x+2.4,5,.1,.1,0,2.9,'#c0e6ff');box(x+2.2,5,.5,.3,1.8,.7,'#81bfff')}box(2,.2,.52,.12,2.4,1.6,'var(--ink)');box(1.45,.23,1.6,.13,2.94,.52,'var(--ink)')}
+if(i===1){rack(.6,.5,4);rack(4,.5,4);for(let y of [4,7]){box(1,y,4,1.5,0,.72,'#6482af');for(let x of [1.3,2.6,3.9]){box(x,y+.3,.85,.85,.72,.45,'#fff');box(x,y+.3,.85,.85,1.17,.12,'var(--ink)')}}desk(7.7,7.8);box(7,4,1,1,4,.22,'var(--ink)')}
+if(i===2){for(let y of [.6,3.6,6.6])for(let x of [.6,4])rack(x,y,4);box(8,1,1.5,8,0,.65,'#476897');for(let y=1;y<9;y+=.5)box(8,y,1.5,.18,.65,.1,'#b3d3ed');for(let y of [2,5,7])box(8.25,y,1,1,.75,1,'var(--ink)')}
+let [x,y]=pt(...[[7.4,5,2.5],[7.5,4.5,4.3],[8.75,7.5,1.8]][i]).split(',')
+return '<svg aria-hidden="true" viewBox="0 0 536 350">'+svg+'<g fill="none" stroke="var(--ink)" transform="translate('+x+' '+y+')"><circle r="6" fill="white"/><circle r="16"/><circle r="26" opacity=".5"/></g></svg>'}
+const deck=document.querySelector('.demoDeck'),buttons=deck.querySelectorAll('button'),panes=deck.querySelectorAll('article');
+function show(i){
+  deck.style.setProperty('--accent',panes[i].style.getPropertyValue('--accent'));
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+  panes.forEach((p,n)=>p.hidden=n!==i);
+  const art=panes[i].querySelector('.demoArt');
+  if(!art.firstChild)art.innerHTML=scene(i)
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+deck.querySelector('.demoMenu').hidden=false;
+show(0)
+})();
+  </script>
   <div class="cards">
-    <div class="card featured"><span class="tag">Interactive / 3D</span><h3>The Connected Warehouse</h3><p>An isometric, interactive warehouse journey that turns RFID, mobility, wireless networking, and fulfillment technology into a visual story.</p><ul><li>Five-stage journey from receiving through shipping</li><li>Selectable RFID, wireless, device, and order-flow layers</li><li>Built as a scalable campaign and sales-storytelling concept</li></ul><a class="card-link" href="portfolio/connected-warehouse/" target="_blank" rel="noopener">View interactive experience ↗</a></div>
-    <div class="card featured"><span class="tag">Interactive / RFID</span><h3>Stuck to Scaled</h3><p>A stage-based retail RFID experience designed to help buyers visualize the path from a focused pilot to a repeatable program.</p><ul><li>Crawl, walk, and run program framework</li><li>Retail workflow visualization and stage-based messaging</li><li>Public portfolio edition with lead capture removed</li></ul><a class="card-link" href="portfolio/stuck-to-scaled/?v=1e2bd6a" target="_blank" rel="noopener">View interactive experience ↗</a></div>
     <div class="card"><span class="tag">Partner / MDF</span><h3>Multi-partner MDF reporting suite</h3><p>Built the quarterly MDF reporting and claim-packaging process across partners.</p><ul><li>Partner-exclusive performance recaps and program summaries</li><li>Claim-status and deadline-risk tracking that protects reimbursement</li><li>System managing 100+ activities and 1,000+ tasks</li></ul></div>
     <div class="card"><span class="tag">Campaigns</span><h3>OEM targeted-account campaigns</h3><p>Zebra and Honeywell targeted-account and reactivation programs.</p><ul><li>$5M+ campaign revenue and up to 37x combined MDF ROI</li><li>Hundreds of closed opportunities across targeted accounts</li><li>Mobile computing, printing, scanning, and trade-in plays</li></ul></div>
     <div class="card"><span class="tag">Healthcare GTM</span><h3>Zebra–Levata clinical-mobility GTM</h3><p>Co-branded healthcare GTM to reach clinical decision-makers, funded through OEM MDF.</p><ul><li>Co-branded flyers, infographics, purpose-built tablet content</li><li>Co-branded Becker's Healthcare webinar, built and promoted</li></ul></div>
